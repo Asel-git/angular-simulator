@@ -47,114 +47,176 @@
       </div>
     </header>
   </div>
-  <main>
-    <section class="enjoy">
-      <div class="container">
-        <div class="date_block">
-          <h2 class="enjoy_subtitle">Насладись прогулкой в горах с командой единомышленников</h2>
-          <div class="inputs_form">
-            <div class="form_list">
-              <input
-                [(ngModel)]="location"
-                class="line"
-                list="cities"
-                placeholder="Выберите город"
-              />
-              <datalist id="cities">
-                <option value="Бишкек"></option>
-                <option value="Ош"></option>
-                <option value="Каракол"></option>
-              </datalist>
-              <label>выберите из списка</label>
-            </div>
-
-            <div class="form_list">
-              <input
-                class="line"
-                type="date"
-                [(ngModel)]="date"
-                id="date"
-                placeholder="Дата похода"
-              />
-              <label for="date">укажите дату:</label>
-            </div>
-
-            <div class="form_list">
-              <input
-                [(ngModel)]="people"
-                list="users"
-                class="line"
-                id="inputt"
-                placeholder="Участники"
-              />
-              <datalist id="users">
-                <option value="Aisha"></option>
-                <option value="usuf"></option>
-                <option value="Zhanarbek"></option>
-              </datalist>
-              <label for="inputt">выберите из списка</label>
-            </div>
-            <button class="enjoy_btn" [disabled]="!location || !date || !people">
-              Найти программу
-            </button>
+  <section class="enjoy">
+    <div class="container">
+      <div class="date_block">
+        <h2 class="enjoy_subtitle">Насладись прогулкой в горах с командой единомышленников</h2>
+        <div class="inputs_form">
+          <div class="form_list">
+            <input [(ngModel)]="location" class="line" list="cities" placeholder="Выберите город" />
+            <datalist id="cities">
+              <option value="Бишкек"></option>
+              <option value="Ош"></option>
+              <option value="Каракол"></option>
+            </datalist>
+            <label>выберите из списка</label>
           </div>
-          <input class="span_input" type="text" [(ngModel)]="text" />
-          <span>{{ text }}</span>
+
+          <div class="form_list">
+            <input
+              class="line"
+              type="date"
+              [(ngModel)]="date"
+              id="date"
+              placeholder="Дата похода"
+            />
+            <label for="date">укажите дату:</label>
+          </div>
+
+          <div class="form_list">
+            <input
+              [(ngModel)]="people"
+              list="users"
+              class="line"
+              id="inputt"
+              placeholder="Участники"
+            />
+            <datalist id="users">
+              <option value="Aisha"></option>
+              <option value="usuf"></option>
+              <option value="Zhanarbek"></option>
+            </datalist>
+            <label for="inputt">выберите из списка</label>
+          </div>
+          <button class="enjoy_btn" [disabled]="!location || !date || !people">
+            Найти программу
+          </button>
         </div>
+        <input class="span_input" type="text" [(ngModel)]="text" />
+        <span>{{ text }}</span>
       </div>
-    </section>
-    <section class="about_hike">
-      <div class="hike_img">
-        <img class="img_front" src="/images/hike-front.png" alt="hike-front" />
-        <img class="img_back" src="/images/hike-back.png" alt="hike-back" />
-      </div>
-      <div class="title_wrapper">
-        <span class="hike_info gold_info">о нашем походе</span>
-        <h3 class="hike_title title_info">Исследуйте все горные массивы мира вместе с нами</h3>
-        <p class="hike_description desc-info">
-          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
-          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
-          Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
-          поисками в классической латинской литературе.
-        </p>
-        <a class="hike_btn" href="">Программа тура</a>
-      </div>
-    </section>
-    <section class="offer">
-      <div class="offer_wrapper">
-        <span class="offer_info gold_info">наше предложение</span>
-        <h3 class="offer_title title_info">Лучшие программы для тебя</h3>
-        <p class="offer_description desc-info">
-          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
-          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
-        </p>
-        <div class="offer_list">
-          @for (offer of offers; track offer.id) {
-            <div
-              class="offer_item"
-              [class.active_offer]="offer.id === selectedOfferId"
-              (click)="selectOffer(offer.id)"
-            >
-              <div>
-                <img class="offer_img" [src]="offer.image" [alt]="" />
-              </div>
-              <div offer_info>
-                <h4 class="offer_subtitle">{{ offer.subtitle }}</h4>
-                <p class="offer_item_desc">
-                  {{ offer.description }}
-                </p>
-              </div>
+    </div>
+  </section>
+  <section class="about_hike">
+    <div class="hike_img">
+      <img class="img_front" src="/images/hike-front.png" alt="hike-front" />
+      <img class="img_back" src="/images/hike-back.png" alt="hike-back" />
+    </div>
+    <div class="title_wrapper">
+      <span class="hike_info gold_info">о нашем походе</span>
+      <h3 class="hike_title title_info">Исследуйте все горные массивы мира вместе с нами</h3>
+      <p class="hike_description desc-info">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+        Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
+        поисками в классической латинской литературе.
+      </p>
+      <button class="hike_btn" (click)="showSuccess()">Программа тура</button>
+    </div>
+  </section>
+  <section class="offer">
+    <div class="offer_wrapper">
+      <span class="offer_info gold_info">наше предложение</span>
+      <h3 class="offer_title title_info">Лучшие программы для тебя</h3>
+      <p class="offer_description desc-info">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+      </p>
+      <div class="offer_list">
+        @for (offer of offers; track offer.id) {
+          <div
+            class="offer_item"
+            [class.active_offer]="offer.id === selectedOfferId"
+            (click)="selectOffer(offer.id)"
+          >
+            <div>
+              <img class="offer_img" [src]="offer.image" [alt]="" />
             </div>
-          }
+            <div offer_info>
+              <h4 class="offer_subtitle">{{ offer.subtitle }}</h4>
+              <p class="offer_item_desc">
+                {{ offer.description }}
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+      <button class="offer_btn" (click)="showInfo()">Стоимость программ</button>
+    </div>
+    <div class="offer_gallery">
+      <img src="/images/hike-img1.png" alt="" />
+      <img src="/images/hike-img2.png" alt="" />
+      <img src="/images/hike-img3.png" alt="" />
+      <img src="/images/hike-img4.png" alt="" />
+    </div>
+  </section>
+  <section class="destinations">
+    <span class="gold_info destin_info">по версии отдыхающих</span>
+    <h3 class="title_info destin_title">Популярные направления</h3>
+
+    <div class="destination_list">
+      @for (destination of destinations; track destination.id) {
+        <div class="desin_item">
+          <img class="dest_img" [src]="destination.imgCard" [alt]="destination.nameCard" />
+          <div class="destin_rating">
+            <img src="/images/star.svg" alt="" />
+            <span>{{ destination.ratingCard }}</span>
+          </div>
+          <div class="dectin_info">
+            <div>
+              <h4 class="name_card">{{ destination.nameCard }}</h4>
+              <span>{{ destination.descriptionCard }}</span>
+            </div>
+
+            <span class="price_card">{{ destination.priceCard }}$</span>
+          </div>
         </div>
-        <button class="offer_btn" href="">Стоимость программ</button>
-      </div>
-      <div class="offer_gallery">
-        <img src="/images/hike-img1.png" alt="" />
-        <img src="/images/hike-img2.png" alt="" />
-        <img src="/images/hike-img3.png" alt="" />
-        <img src="/images/hike-img4.png" alt="" />
-      </div>
-    </section>
-  </main>
+      }
+    </div>
+    <button class="destin_btn section_btn" (click)="showError()">Рейтинг направлений</button>
+  </section>
+  <section class="travel_blog">
+    <span class="gold_info blog_info">делимся впечатлениями</span>
+    <h3 class="title_info blog_title">Блог о путешествиях</h3>
+    <div class="blog_card">
+      @for (blog of blogs; track blog.id) {
+        <div class="blog_item">
+          <div>
+            <img [src]="blog.blogImg" [alt]="blog.blogName" />
+          </div>
+          <div class="blog_card_info">
+            <h4 class="blog_name">{{ blog.blogName }}</h4>
+            <p class="blog_desc">{{ blog.blogDescription }}</p>
+            <div class="blog_bottom_info">
+              <p class="blog_date">01/04/2023</p>
+              <p class="blog_link">читать статью</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <button class="blog_btn section_btn" (click)="showWarning()">Другие материалы</button>
+  </section>
+
+  <div class="messages">
+    @for (message of messageService.getMessages(); track message.id) {
+      <ng-container *ngTemplateOutlet="messageTemplate; context: { message: message }" />
+    }
+  </div>
+
+  <ng-template #messageTemplate let-message="message">
+    <div
+      class="message"
+      [class.success]="message.type === MessageType.Success"
+      [class.error]="message.type === MessageType.Error"
+      [class.warning]="message.type === MessageType.Warning"
+      [class.info]="message.type === MessageType.Info"
+    >
+      <span>{{ message.text }}</span>
+
+      <button class="close" (click)="messageService.closeMessage(message.id)">
+        <img src="/images/icon-delete.svg" alt="delete" />
+      </button>
+    </div>
+  </ng-template>
 }
