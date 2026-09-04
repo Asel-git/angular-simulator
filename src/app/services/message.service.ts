@@ -10,7 +10,7 @@ export class MessageService {
   private nextId = 1;
 
   getMessages(): IMessage[] {
-    return this.messages;
+    return [...this.messages];
   }
 
   addMessage(text: string, type: MessageType): void {
